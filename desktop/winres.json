@@ -1,0 +1,34 @@
+{
+  "RT_GROUP_ICON": {"#1": {"0000": ["mark.png"]}},
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": {
+        "identity": {"name": "AirBridge.Desktop", "version": "1.2.0.0"},
+        "description": "AirBridge 随传",
+        "minimum-os": "win10",
+        "execution-level": "as invoker",
+        "dpi-awareness": "system",
+        "use-common-controls-v6": true,
+        "long-path-aware": true
+      }
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {"file_version": "1.2.0.0", "product_version": "1.2.0.0"},
+        "info": {
+          "0804": {
+            "CompanyName": "AirBridge",
+            "FileDescription": "AirBridge 随传",
+            "FileVersion": "1.2.0.0",
+            "InternalName": "AirBridge",
+            "OriginalFilename": "AirBridge.exe",
+            "ProductName": "AirBridge 随传",
+            "ProductVersion": "1.2.0"
+          }
+        }
+      }
+    }
+  }
+}

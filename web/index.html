@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AirBridge 随传</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/sha256.min.js"></script>
+    <script defer src="/controls.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="glass">
+      <div class="brand">
+        <img src="/mark.svg" width="40" height="40" alt="AirBridge 随传" /><strong aria-hidden="true"
+          >AirBridge</strong
+        >
+        <span aria-hidden="true">随传</span>
+      </div>
+      <div class="tools">
+        <span id="network" role="status" hidden></span>
+        <button id="theme" class="icon" aria-label="切换深浅模式" title="切换深浅模式"></button>
+        <button
+          id="settings"
+          class="icon"
+          aria-label="设置"
+          title="设置"
+          hidden
+          data-icon="settings"
+        ></button>
+      </div>
+    </header>
+    <main hidden data-tab="send">
+      <aside id="devicesPage" aria-label="设备与存储">
+        <section class="card devices">
+          <div class="head">
+            <h2>我的设备</h2>
+            <button id="add" class="soft" data-icon="plus">配对设备</button>
+          </div>
+          <div id="self"></div>
+          <div id="connections"></div>
+        </section>
+        <section class="card storage" hidden>
+          <button id="manage" aria-label="管理接收目录与存储">
+            <span data-icon="storage">本地存储</span><span data-icon="right"></span>
+          </button>
+          <progress id="usage" aria-label="主机已用与预留空间"></progress>
+          <p id="storageLabel"></p>
+        </section>
+        <footer></footer>
+      </aside>
+      <div class="workspace">
+        <section id="sendPage" class="card send">
+          <div class="head">
+            <h2>发送内容</h2>
+            <div class="switch" id="mode" role="group" aria-label="内容类型">
+              <button data-mode="file" aria-pressed="true" data-icon="folder">文件</button>
+              <button data-mode="text" aria-pressed="false" data-icon="text">文本</button>
+            </div>
+          </div>
+          <div class="destination">
+            <span>发送至</span><button id="target" aria-haspopup="dialog"></button>
+          </div>
+          <div id="drop">
+            <img src="/folder.svg" alt="" draggable="false" />
+            <h3>将文件拖放到这里</h3>
+            <p>支持多选文件、照片和视频</p>
+            <div class="actions">
+              <button class="primary" id="choose" data-icon="plus">选择文件</button>
+              <button class="secondary" id="album" data-icon="photo">照片图库</button>
+            </div>
+          </div>
+          <div id="compose" hidden>
+            <textarea
+              id="message"
+              placeholder="输入或粘贴文本、网址…"
+              aria-label="文本或网址"
+              maxlength="32768"
+            ></textarea>
+            <div class="head">
+              <span class="muted" id="counter">0 B / 32 KB</span>
+              <button class="primary" id="sendText" data-icon="send">发送文本</button>
+            </div>
+          </div>
+          <input type="file" id="files" multiple hidden />
+          <input type="file" id="photos" accept="image/*,video/*" multiple hidden />
+          <input type="file" id="resumeFile" hidden />
+        </section>
+        <section id="recordsPage" class="card history">
+          <div class="head">
+            <h2>传输记录</h2>
+            <button id="allRecords" class="plain" data-icon="right">查看全部</button>
+            <div class="tools">
+              <div class="switch" id="filter" role="group" aria-label="传输方向">
+                <button data-filter="all" aria-pressed="true">全部</button>
+                <button data-filter="out" aria-pressed="false">发送</button>
+                <button data-filter="in" aria-pressed="false">接收</button>
+              </div>
+              <button
+                class="icon"
+                id="clear"
+                data-icon="trash"
+                aria-label="清理历史"
+                title="清理历史"
+              ></button>
+            </div>
+          </div>
+          <div id="queue"></div>
+          <div id="log"></div>
+        </section>
+        <p class="transportNote"></p>
+      </div>
+      <nav class="glass" aria-label="页面">
+        <button data-tab="send" aria-current="page" data-icon="send">发送</button>
+        <button data-tab="records" data-icon="records">记录</button>
+        <button data-tab="devices" data-icon="devices">设备</button>
+      </nav>
+    </main>
+    <section id="login" class="card" hidden>
+      <img src="/computer.svg" width="160" alt="" />
+      <h1>连接到电脑</h1>
+      <p></p>
+      <form id="loginForm">
+        <label>设备名称<input id="nickname" maxlength="32" autocomplete="off" required /></label>
+        <label
+          >六位配对码<input
+            id="pin"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            required
+            pattern="[0-9]{6}"
+        /></label>
+        <button class="primary" type="submit">配对并连接</button>
+      </form>
+      <p id="loginTip"></p>
+    </section>
+    <dialog id="modal" class="card" aria-labelledby="title">
+      <div class="head">
+        <h2 id="title"></h2>
+        <button id="close" class="icon" aria-label="关闭" data-icon="close"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

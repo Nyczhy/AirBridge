@@ -1,0 +1,12 @@
+/dist/
+/bin/
+*.exe
+*.db
+__pycache__/
+.venv/
+
+/airbridge
+.ruff_cache/
+/ui/node_modules/
+
+/rsrc_*_windows_amd64.syso
