@@ -116,3 +116,7 @@ CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o A
 图标使用 Lucide，选项滑动与列表让位使用 Motion 的弹簧曲线。数字滚动通过裁切和位移实现。顶部工具栏与窄屏底部导航使用原生 CSS 玻璃效果，内容卡片、登录和对话框均为实色。运行时不需要 CDN 或远程样式。
 
 详见 [架构与接口](docs/PROTOCOL.md)、[安全和排障](docs/OPERATIONS.md)、[验收标准](docs/ACCEPTANCE.md)、[测试记录和复现步骤](docs/TESTING.md)。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。第三方组件的许可文本见 [licenses/](licenses/) 目录。
